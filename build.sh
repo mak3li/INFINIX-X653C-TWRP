@@ -17,7 +17,7 @@ repo sync -c --no-clone-bundle --no-tags -j8
 mkdir -p device/infinix && cp -r /work/Infinix-X653C device/infinix/
 export ALLOW_MISSING_DEPENDENCIES=true LC_ALL=C
 source build/envsetup.sh
-lunch omni_Infinix-X653C-eng
+lunch omni_X653C-eng
 mka recoveryimage -j$(nproc)
 mkdir -p /work/out && cp out/target/product/Infinix-X653C/recovery.img /work/out/
 ls -l /work/out/recovery.img
