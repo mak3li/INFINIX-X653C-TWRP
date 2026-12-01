@@ -1,0 +1,23 @@
+name: Build TWRP X653C
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    steps:
+      - name: Free disk space
+        uses: easimon/maximize-build-space@master
+        with:
+          root-reserve-mb: 4096
+          remove-dotnet: 'true'
+          remove-android: 'true'
+          remove-haskell: 'true'
+          remove-codeql: 'true'
+      - uses: actions/checkout@v4
+      - name: Build in Ubuntu 20.04 container
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE":/work ubuntu:20.04 bash /work/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-img
+          path: out/recovery.img
