@@ -1,4 +1,4 @@
-DEVICE_PATH := device/infinix/Infinix-X653C
+DEVICE_PATH := device/infinix/X653C
 
 ALLOW_MISSING_DEPENDENCIES := true
 

@@ -14,10 +14,10 @@ chmod +x /usr/local/bin/repo
 mkdir -p /work/twrp && cd /work/twrp
 repo init --depth=1 --no-clone-bundle -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_omni.git -b twrp-9.0
 repo sync -c --no-clone-bundle --no-tags -j8
-mkdir -p device/infinix && cp -r /work/Infinix-X653C device/infinix/
+mkdir -p device/infinix && cp -r /work/X653C device/infinix/
 export ALLOW_MISSING_DEPENDENCIES=true LC_ALL=C
 source build/envsetup.sh
 lunch omni_X653C-eng
 mka recoveryimage -j$(nproc)
-mkdir -p /work/out && cp out/target/product/Infinix-X653C/recovery.img /work/out/
+mkdir -p /work/out && cp out/target/product/X653C/recovery.img /work/out/
 ls -l /work/out/recovery.img
